@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ШАУРМАМА GO ДНІПРО</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #141414);
+      --secondary-bg: var(--tg-theme-secondary-bg-color, #1f1f22);
+      --text: var(--tg-theme-text-color, #f5f5f5);
+      --hint: var(--tg-theme-hint-color, #9a9aa0);
+      --accent: #e53935;
+      --btn: var(--tg-theme-button-color, #e53935);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(128, 128, 128, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px 14px 104px; }
+
+    .header { margin-bottom: 12px; }
+    .header h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.2px; }
+    .header .sub { color: var(--hint); font-size: 12.5px; margin-top: 3px; }
+
+    .search-box {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--secondary-bg); color: var(--text); font-size: 14px; margin-bottom: 10px;
+      outline: none;
+    }
+
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      white-space: nowrap; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border);
+      background: var(--secondary-bg); color: var(--text); font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--btn); color: var(--btn-text); border-color: transparent; }
+
+    .grid { display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      background: var(--secondary-bg); border-radius: 14px; padding: 12px;
+      display: flex; justify-content: space-between; align-items: stretch; gap: 12px;
+    }
+    .card-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+    .card-title { font-weight: 700; font-size: 15.5px; line-height: 1.25; }
+    .card-desc { font-size: 12px; color: var(--hint); margin-top: 4px; line-height: 1.35; }
+    .card-price { font-weight: 800; font-size: 15.5px; margin-top: 8px; color: var(--accent); }
+
+    .card-side {
+      display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between;
+      gap: 8px; flex-shrink: 0;
+    }
+    .card-side.has-img { width: 118px; }
+    .card-img {
+      width: 118px; height: 78px; object-fit: cover; border-radius: 10px;
+      background: rgba(128, 128, 128, 0.12); cursor: pointer; display: block;
+    }
+    .card-side.has-img .btn { width: 100%; padding: 8px 10px; }
+
+    .btn {
+      background: var(--btn); color: var(--btn-text); border: none; border-radius: 10px;
+      padding: 9px 13px; font-weight: 600; font-size: 13.5px; cursor: pointer; flex-shrink: 0;
+    }
+    .section-title { font-size: 17px; font-weight: 700; margin: 22px 0 10px; }
+
+    .cart-item {
+      background: var(--secondary-bg); border-radius: 12px; padding: 10px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-addons { font-size: 12px; color: var(--hint); margin-top: 3px; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+
+    select, input.field {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--secondary-bg); color: var(--text); font-size: 14.5px; margin-bottom: 10px;
+    }
+
+    .bottom-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 14px;
+      background: var(--bg); border-top: 1px solid var(--border); z-index: 50;
+    }
+    .order-btn { width: 100%; padding: 14px; font-size: 15.5px; border-radius: 12px; }
+    .order-btn:disabled { opacity: 0.45; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); display: none;
+      align-items: flex-end; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg); width: 100%; border-radius: 18px 18px 0 0;
+      padding: 16px 16px 24px; max-height: 85vh; display: flex; flex-direction: column;
+    }
+    .modal-img {
+      width: 100%; max-height: 170px; object-fit: cover; border-radius: 12px;
+      margin-bottom: 12px; display: none; background: rgba(128, 128, 128, 0.12);
+    }
+    .modal h2 { font-size: 18px; margin-bottom: 4px; }
+    .modal-desc { font-size: 12.5px; color: var(--hint); margin-bottom: 12px; line-height: 1.35; }
+    .addons-scroll { overflow-y: auto; flex: 1; padding-right: 4px; }
+    .addon-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .addon-row label { display: flex; align-items: center; gap: 10px; font-size: 14.5px; flex: 1; cursor: pointer; }
+    .addon-row input[type="checkbox"],
+    .addon-row input[type="radio"] { width: 20px; height: 20px; accent-color: var(--btn); }
+    .addon-price { font-size: 13.5px; font-weight: 600; color: var(--hint); white-space: nowrap; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .btn-ghost { background: var(--secondary-bg); color: var(--text); flex: 1; }
+    .btn-confirm { flex: 2; }
+    .empty-msg { color: var(--hint); font-size: 14px; text-align: center; padding: 24px 0; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🌯 ШАУРМАМА GO ДНІПРО</h1>
+    <p class="sub">вул. Миколи Міхновського, 11а • Самовивіз 10:00–21:45</p>
+  </div>
+
+  <input id="search" class="search-box" type="search" placeholder="🔍 Пошук по меню..." oninput="renderMenu()" />
+  <div id="tabs" class="tabs"></div>
+  <div id="menu" class="grid"></div>
+
+  <div id="cart-section" style="display:none;">
+    <div class="section-title">🛒 Ваше замовлення</div>
+    <div id="cart-list"></div>
+
+    <div class="section-title">⏰ Коли заберете?</div>
+    <select id="pickup-time">
+      <option value="Якнайшвидше">Якнайшвидше (10–15 хв)</option>
+      <option value="Через 20 хвилин">Через 20 хвилин</option>
+      <option value="Через 30 хвилин">Через 30 хвилин</option>
+      <option value="Через 45 хвилин">Через 45 хвилин</option>
+      <option value="Через 1 годину">Через 1 годину</option>
+    </select>
+    <input id="comment" class="field" type="text" placeholder="Коментар (наприклад: без цибулі / порізати навпіл)" />
+  </div>
+
+  <div class="bottom-bar">
+    <button id="order-btn" class="btn order-btn" disabled onclick="sendOrder()">
+      Оберіть страви з меню
+    </button>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <img id="modal-img" class="modal-img" alt="" onerror="this.style.display='none'" />
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="addons-list" class="addons-scroll"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">Скасувати</button>
+        <button id="modal-add-btn" class="btn btn-confirm" onclick="confirmAdd()">Додати</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    let DATA = { addons: [], categories: [] };
+    let activeCategoryId = null;
+    let cart = [];
+    let currentItem = null;
+    let modalMode = "addons";
+
+    async function init() {
+      const res = await fetch(`./menu.json?v=${Date.now()}`);
+      DATA = await res.json();
+      if (DATA.categories.length > 0) activeCategoryId = DATA.categories[0].id;
+      renderTabs();
+      renderMenu();
+    }
+
+    function getSauces() {
+      const cat = DATA.categories.find(c => c.id === "sauces");
+      return cat ? cat.items : [];
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = DATA.categories.map(cat => `
+        <button class="tab ${cat.id === activeCategoryId ? "active" : ""}" onclick="selectCategory('${cat.id}')">
+          ${cat.name}
+        </button>
+      `).join("");
+    }
+
+    function selectCategory(id) {
+      activeCategoryId = id;
+      document.getElementById("search").value = "";
+      renderTabs();
+      renderMenu();
+    }
+
+    function getAllItems() {
+      return DATA.categories.flatMap(c => c.items);
+    }
+
+    function renderMenu() {
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      let items = [];
+
+      if (query) {
+        items = getAllItems().filter(i =>
+          i.name.toLowerCase().includes(query) || (i.desc && i.desc.toLowerCase().includes(query))
+        );
+      } else {
+        const cat = DATA.categories.find(c => c.id === activeCategoryId);
+        items = cat ? cat.items : [];
+      }
+
+      const container = document.getElementById("menu");
+      if (items.length === 0) {
+        container.innerHTML = `<div class="empty-msg">Нічого не знайдено</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => `
+        <div class="card">
+          <div class="card-info">
+            <div>
+              <div class="card-title">${item.name}</div>
+              ${item.desc ? `<div class="card-desc">${item.desc}</div>` : ""}
+            </div>
+            <div class="card-price">${item.price} ₴</div>
+          </div>
+          <div class="card-side ${item.img ? "has-img" : ""}">
+            ${item.img ? `<img class="card-img" src="${item.img}" alt="" loading="lazy" onclick="onSelectItem('${item.id}')" onerror="this.style.display='none'; this.parentElement.classList.remove('has-img')" />` : ""}
+            <button class="btn" onclick="onSelectItem('${item.id}')">
+              ${(item.hasAddons || item.hasSauceChoice) ? "Обрати" : "+"}
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function onSelectItem(id) {
+      const item = getAllItems().find(i => i.id === id);
+      if (!item) return;
+
+      if (!item.hasAddons && !item.hasSauceChoice) {
+        addToCart({ name: item.name, price: item.price, addons: [] });
+        return;
+      }
+
+      currentItem = item;
+      const modalImg = document.getElementById("modal-img");
+      if (item.img) {
+        modalImg.src = item.img;
+        modalImg.style.display = "block";
+      } else {
+        modalImg.style.display = "none";
+      }
+
+      document.getElementById("modal-title").textContent = item.name;
+
+      if (item.hasSauceChoice) {
+        modalMode = "sauce";
+        const baseDesc = item.desc ? `${item.desc} • ` : "";
+        document.getElementById("modal-desc").textContent = `${baseDesc}Оберіть соус або варіант без соусу:`;
+
+        const sauces = [{ name: "Без соусу", price: 0 }, ...getSauces()];
+        document.getElementById("addons-list").innerHTML = sauces.map((s, idx) => `
+          <div class="addon-row">
+            <label>
+              <input type="radio" name="fry-sauce" value="${idx}" ${idx === 0 ? "checked" : ""} onchange="updateModalPrice()" />
+              <span>${s.name}</span>
+            </label>
+            <span class="addon-price">${s.price > 0 ? "+" + s.price + " ₴" : "0 ₴"}</span>
+          </div>
+        `).join("");
+      } else {
+        modalMode = "addons";
+        document.getElementById("modal-desc").textContent = item.desc || "";
+        const noAddonsRow = `
+          <div class="addon-row">
+            <label>
+              <input type="checkbox" id="no-addons" checked onchange="onNoAddonsToggle()" />
+              <span><b>Без добавок</b></span>
+            </label>
+            <span class="addon-price">0 ₴</span>
+          </div>
+        `;
+        const addonsRows = DATA.addons.map((a, idx) => `
+          <div class="addon-row">
+            <label>
+              <input type="checkbox" class="addon-cb" value="${idx}" onchange="onAddonToggle()" />
+              <span>${a.name}</span>
+            </label>
+            <span class="addon-price">${a.price > 0 ? "+" + a.price + " ₴" : "0 ₴"}</span>
+          </div>
+        `).join("");
+        document.getElementById("addons-list").innerHTML = noAddonsRow + addonsRows;
+      }
+
+      updateModalPrice();
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function onNoAddonsToggle() {
+      const noEl = document.getElementById("no-addons");
+      const boxes = [...document.querySelectorAll('#addons-list input.addon-cb')];
+      if (noEl.checked) {
+        boxes.forEach(b => b.checked = false);
+      } else if (!boxes.some(b => b.checked)) {
+        noEl.checked = true;
+      }
+      updateModalPrice();
+    }
+
+    function onAddonToggle() {
+      const boxes = [...document.querySelectorAll('#addons-list input.addon-cb')];
+      document.getElementById("no-addons").checked = !boxes.some(b => b.checked);
+      updateModalPrice();
+    }
+
+    function updateModalPrice() {
+      let extra = 0;
+      if (modalMode === "sauce") {
+        const selected = document.querySelector('#addons-list input[name="fry-sauce"]:checked');
+        const sauces = [{ name: "Без соусу", price: 0 }, ...getSauces()];
+        if (selected) extra = sauces[Number(selected.value)].price;
+      } else {
+        const checked = [...document.querySelectorAll('#addons-list input.addon-cb:checked')];
+        extra = checked.reduce((s, el) => s + DATA.addons[Number(el.value)].price, 0);
+      }
+      document.getElementById("modal-add-btn").textContent = `Додати • ${currentItem.price + extra} ₴`;
+    }
+
+    function confirmAdd() {
+      if (modalMode === "sauce") {
+        const selected = document.querySelector('#addons-list input[name="fry-sauce"]:checked');
+        const idx = selected ? Number(selected.value) : 0;
+        const sauces = [{ name: "Без соусу", price: 0 }, ...getSauces()];
+        const sauce = sauces[idx];
+
+        addToCart({
+          name: currentItem.name,
+          price: currentItem.price + sauce.price,
+          addons: idx > 0 ? [`Соус: ${sauce.name}`] : []
+        });
+      } else {
+        const checked = [...document.querySelectorAll('#addons-list input.addon-cb:checked')];
+        const selectedAddons = checked.map(el => DATA.addons[Number(el.value)]);
+        const unitPrice = currentItem.price + selectedAddons.reduce((s, a) => s + a.price, 0);
+
+        addToCart({
+          name: currentItem.name,
+          price: unitPrice,
+          addons: selectedAddons.map(a => a.name)
+        });
+      }
+      closeModal();
+    }
+
+    function addToCart(entry) {
+      const key = entry.name + "|" + entry.addons.slice().sort().join(",");
+      const existing = cart.find(i => i.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...entry, key, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function renderCart() {
+      const section = document.getElementById("cart-section");
+      const list = document.getElementById("cart-list");
+      const btn = document.getElementById("order-btn");
+
+      if (cart.length === 0) {
+        section.style.display = "none";
+        btn.disabled = true;
+        btn.textContent = "Оберіть страви з меню";
+        return;
+      }
+
+      section.style.display = "block";
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div style="font-weight:600;">${item.name} — ${item.price * item.qty} ₴</div>
+            ${item.addons.length ? `<div class="cart-addons">+ ${item.addons.join(", ")}</div>` : ""}
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+            <span style="min-width:18px;text-align:center;font-weight:700;">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      btn.disabled = false;
+      btn.textContent = `Оформити замовлення • ${total} ₴`;
+    }
+
+    function sendOrder() {
+      if (cart.length === 0) return;
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const payload = {
+        items: cart.map(({ name, price, qty, addons }) => ({ name, price, qty, addons })),
+        total,
+        pickup: document.getElementById("pickup-time").value,
+        comment: document.getElementById("comment").value.trim()
+      };
+      tg.sendData(JSON.stringify(payload));
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,633 @@
+{
+  "addons": [
+    {
+      "id": "dor_blu",
+      "name": "Дор Блю",
+      "price": 30
+    },
+    {
+      "id": "cheddar",
+      "name": "Сир Чедер слайси",
+      "price": 30
+    },
+    {
+      "id": "double_chicken",
+      "name": "Подвійна Курка",
+      "price": 65
+    },
+    {
+      "id": "veal",
+      "name": "Телятина",
+      "price": 90
+    },
+    {
+      "id": "pork",
+      "name": "Свинина",
+      "price": 90
+    },
+    {
+      "id": "mushrooms",
+      "name": "Гриби",
+      "price": 30
+    },
+    {
+      "id": "bacon",
+      "name": "Бекон",
+      "price": 30
+    },
+    {
+      "id": "corn",
+      "name": "Кукурудза",
+      "price": 30
+    },
+    {
+      "id": "olives",
+      "name": "Маслини",
+      "price": 30
+    },
+    {
+      "id": "jalapeno",
+      "name": "Халапеньо",
+      "price": 30
+    },
+    {
+      "id": "fries",
+      "name": "Картопля",
+      "price": 20
+    },
+    {
+      "id": "crispy_onion",
+      "name": "Хрустка смажена цибуля",
+      "price": 30
+    },
+    {
+      "id": "suluguni",
+      "name": "Сулугуні",
+      "price": 25
+    },
+    {
+      "id": "mozzarella",
+      "name": "Моцарела",
+      "price": 25
+    },
+    {
+      "id": "pineapple",
+      "name": "Ананас",
+      "price": 30
+    },
+    {
+      "id": "tortilla",
+      "name": "Тортилія (заміна лаваша)",
+      "price": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "shaurma",
+      "name": "🌯 Шаурма",
+      "items": [
+        {
+          "id": "sh_mini",
+          "name": "Шаурма Міні",
+          "desc": "Крафтовий одеський соус, курка, огірок маринований, помідор, морква, маринована синя цибуля, капуста пекінська, картопля, мікс зелені",
+          "price": 150,
+          "hasAddons": true,
+          "img": "./images/sh_mini.webp"
+        },
+        {
+          "id": "sh_classic",
+          "name": "Шаурма Класична",
+          "desc": "Крафтовий одеський соус, курка, огірок, помідор, морква, маринована цибуля, капуста, картопля, мікс зелені",
+          "price": 175,
+          "hasAddons": true,
+          "img": "./images/sh_classic.webp"
+        },
+        {
+          "id": "sh_royal",
+          "name": "Шаурма Королівська",
+          "desc": "Крафтовий одеський соус, подвійна курка, огірок, помідор, морква, гриби, маринована цибуля, сулугуні, капуста, картопля, мікс зелені",
+          "price": 245,
+          "hasAddons": true,
+          "img": "./images/sh_royal.webp"
+        },
+        {
+          "id": "sh_firm",
+          "name": "Шаурма Фірмова",
+          "desc": "Одеський фірмовий соус, курка, бекон, моцарела, капуста, маринований огірок, картопля фрі, мікс зелені",
+          "price": 190,
+          "hasAddons": true,
+          "img": "./images/sh_firm.webp"
+        },
+        {
+          "id": "sh_hawaii",
+          "name": "Шаурма Гавайська",
+          "desc": "Одеський фірмовий соус, курка, ананас, кукурудза, моцарела, капуста, помідор, картопля фрі, мікс зелені",
+          "price": 195,
+          "hasAddons": true,
+          "img": "./images/sh_hawaii.webp"
+        },
+        {
+          "id": "sh_burum",
+          "name": "Бурум",
+          "desc": "Сир сулугуні, сир моцарела, помідор, одеський крафтовий соус, мікс зелені",
+          "price": 220,
+          "hasAddons": true,
+          "img": "./images/sh_burum.webp"
+        },
+        {
+          "id": "sh_cheese",
+          "name": "Шаурма Сирна",
+          "desc": "Крафтовий одеський соус, курка, помідор, огірок, моцарела, сулугуні, дор блю, капуста, картопля, маринована цибуля, мікс зелені",
+          "price": 210,
+          "hasAddons": true,
+          "img": "./images/sh_cheese.webp"
+        },
+        {
+          "id": "sh_arab",
+          "name": "Арабський кайф",
+          "desc": "Крафтовий одеський соус, соус тахіні, айсберг, подвійна курка, огірок, помідор, хумус, маринована цибуля, мікс зелені",
+          "price": 205,
+          "hasAddons": true,
+          "img": "./images/sh_arab.webp"
+        },
+        {
+          "id": "sh_falafel_arab",
+          "name": "Фалафельна арабська",
+          "desc": "Крафтовий одеський соус, соус тахіні, айсберг, подвійний фалафель, огірок, помідор, хумус, маринована цибуля, мікс зелені",
+          "price": 175,
+          "hasAddons": true,
+          "img": "./images/sh_falafel_arab.webp"
+        },
+        {
+          "id": "sh_assorti",
+          "name": "Асорті",
+          "desc": "Крафтовий одеський соус, картопля фрі, курка, кукурудза, морква, помідор, огірок, маслини, гриби, чеддер, мікс зелені",
+          "price": 205,
+          "hasAddons": true,
+          "img": "./images/sh_assorti.webp"
+        },
+        {
+          "id": "sh_burrito",
+          "name": "Буріто «По-нашому»",
+          "desc": "Крафтовий одеський соус, капуста, курка, гострий сальса соус, огірок, помідор, квасоля, кукурудза, болгарський перець, цибуля маринована, чеддер, мікс зелені",
+          "price": 200,
+          "hasAddons": true,
+          "img": "./images/sh_burrito.webp"
+        },
+        {
+          "id": "sh_nuggets",
+          "name": "Хрустка з нагетсами",
+          "desc": "Крафтовий одеський соус, фірмовий соус, нагетси курячі, помідор, огірок, маринована цибуля, моцарела, капуста, картопля, мікс зелені",
+          "price": 185,
+          "hasAddons": true,
+          "img": "./images/sh_nuggets.webp"
+        },
+        {
+          "id": "sh_meat",
+          "name": "М'ясна",
+          "desc": "Курка х3, помідор, огірок, салат айсберг, маринована цибуля, соус барбекю, крафтовий одеський соус, мікс зелені",
+          "price": 215,
+          "hasAddons": true,
+          "img": "./images/sh_meat.webp"
+        },
+        {
+          "id": "sh_shrimp",
+          "name": "Креветка в тортилії",
+          "desc": "Хрустка креветка, соус тахіні, айсберг, свіжий огірок, помідор, цибуля маринована, сирний соус, мікс зелені",
+          "price": 245,
+          "hasAddons": true,
+          "img": "./images/sh_shrimp.webp"
+        },
+        {
+          "id": "sh_suluguni",
+          "name": "Сулугуні в тортильї",
+          "desc": "Сулугуні, крафтовий часниковий одеський соус, помідори, мікс зелені",
+          "price": 125,
+          "hasAddons": true,
+          "img": "./images/sh_suluguni.webp"
+        },
+        {
+          "id": "sh_suluguni_meat",
+          "name": "Сулугуні в тортильї із м'ясом",
+          "desc": "Сулугуні, м'ясо, крафтовий часниковий одеський соус, помідори, мікс зелені",
+          "price": 165,
+          "hasAddons": true,
+          "img": "./images/sh_suluguni_meat.webp"
+        },
+        {
+          "id": "sh_falafel",
+          "name": "ФАЛАФЕЛЬ",
+          "desc": "Крафтовий одеський соус, фалафель, огірок, помідор, морква, маринована цибуля, капуста, картопля, мікс зелені",
+          "price": 175,
+          "hasAddons": true,
+          "img": "./images/sh_falafel.webp"
+        },
+        {
+          "id": "sh_pork",
+          "name": "Шава зі Свининою",
+          "desc": "Соковита свининка, крафтовий часниковий одеський соус, пекінська капуста, помідор, свіжий огірок, маринована цибуля, мікс зелені",
+          "price": 260,
+          "hasAddons": true,
+          "img": "./images/sh_pork.webp"
+        },
+        {
+          "id": "sh_veal",
+          "name": "Шава з Телятиною",
+          "desc": "Соковита телятина, фірмовий одеський соус, пекінська капуста, помідор, маринований огірок, маринована цибуля, мікс зелені",
+          "price": 260,
+          "hasAddons": true,
+          "img": "./images/sh_veal.webp"
+        },
+        {
+          "id": "sh_mix",
+          "name": "Мікс Телятина+Свинина",
+          "desc": "Соковита телятина та свининка, фірмовий одеський соус, пекінська капуста, помідор, свіжий огірок, маринована цибуля, мікс зелені",
+          "price": 260,
+          "hasAddons": true,
+          "img": "./images/sh_mix.webp"
+        },
+        {
+          "id": "sh_prem_burum",
+          "name": "Преміум Одеський Бурум",
+          "desc": "Соковита курка х2, помідор, моцарела, сулугуні, бекон, маринована червона цибуля, зелень, часниковий соус і соус теріякі",
+          "price": 230,
+          "hasAddons": true,
+          "img": "./images/sh_prem_burum.webp"
+        },
+        {
+          "id": "sh_lopatason",
+          "name": "Одеський Лопатасьон",
+          "desc": "Ріжемо на 2 частини. Соковита курка х5, картопля фрі, молода капуста, маринований огірок, помідори, морква по-корейськи, сулугуні, гриби, консервована кукурудза, мікс зелені",
+          "price": 485,
+          "hasAddons": true,
+          "img": "./images/sh_lopatason.webp"
+        },
+        {
+          "id": "sh_julienne",
+          "name": "Шаурма «Жульєн»",
+          "desc": "Курка, картопля по-селянськи, гриби, пекінська капуста, смажена цибуля, моцарела, часниковий соус, помідори, мікс зелені",
+          "price": 220,
+          "hasAddons": true,
+          "img": "./images/sh_julienne.webp"
+        },
+        {
+          "id": "sh_village",
+          "name": "Шаурма «По-селянськи»",
+          "desc": "Курка, картопля по-селянськи, пекінська капуста, маринований огірок, бекон, хрустка смажена цибуля, часниковий соус, мікс зелені",
+          "price": 200,
+          "hasAddons": true,
+          "img": "./images/sh_village.webp"
+        }
+      ]
+    },
+    {
+      "id": "doners",
+      "name": "🥙 Донери",
+      "items": [
+        {
+          "id": "dn_classic",
+          "name": "Донер класичний",
+          "desc": "Смачна ніжна булка, одеський крафтовий соус, курка х2, сулугуні, огірок, помідор, маринована цибуля, мікс зелені",
+          "price": 185,
+          "hasAddons": true,
+          "img": "./images/dn_classic.webp"
+        },
+        {
+          "id": "dn_firm",
+          "name": "Донер фірмовий",
+          "desc": "Смачна ніжна булка, фірмовий одеський соус, капуста, курка, чеддер, огірок, бекон, мікс зелені",
+          "price": 195,
+          "hasAddons": true,
+          "img": "./images/dn_firm.webp"
+        },
+        {
+          "id": "dn_3cheese",
+          "name": "Донер 3 сира",
+          "desc": "Смачна ніжна булка, одеський крафтовий соус, курка, дор-блю, моцарела, чеддер, огірок, помідор, маринована цибуля, мікс зелені",
+          "price": 205,
+          "hasAddons": true,
+          "img": "./images/dn_3cheese.webp"
+        },
+        {
+          "id": "dn_veal",
+          "name": "Донер Телятина",
+          "desc": "Соковита телятина, фірмовий одеський соус, пекінська капуста, помідор, маринований огірок, маринована цибуля, мікс зелені",
+          "price": 260,
+          "hasAddons": true,
+          "img": "./images/dn_veal.webp"
+        },
+        {
+          "id": "dn_pork",
+          "name": "Донер Свинина",
+          "desc": "Соковита свининка, крафтовий часниковий одеський соус, пекінська капуста, помідор, свіжий огірок, маринована цибуля, мікс зелені",
+          "price": 260,
+          "hasAddons": true,
+          "img": "./images/dn_pork.webp"
+        }
+      ]
+    },
+    {
+      "id": "burgers",
+      "name": "🍔 Бургери",
+      "items": [
+        {
+          "id": "bg_classic",
+          "name": "Класичний",
+          "desc": "Яловичина котлета, айсберг, крафтовий одеський соус, соус барбекю, чеддер, огірок, помідор, маринована цибуля",
+          "price": 160,
+          "hasAddons": true,
+          "img": "./images/bg_classic.webp"
+        },
+        {
+          "id": "bg_double",
+          "name": "Подвійний",
+          "desc": "Яловичина котлета х2, айсберг, крафтовий одеський соус, соус барбекю, чеддер, огірок, помідор, маринована цибуля",
+          "price": 200,
+          "hasAddons": true,
+          "img": "./images/bg_double.webp"
+        },
+        {
+          "id": "bg_firm",
+          "name": "Фірмовий",
+          "desc": "Яловичина котлета, айсберг, фірмовий одеський соус, бекон, чеддер, огірок, помідор, маринована цибуля",
+          "price": 180,
+          "hasAddons": true,
+          "img": "./images/bg_firm.webp"
+        },
+        {
+          "id": "bg_cheese",
+          "name": "Сирний",
+          "desc": "Яловичина котлета, айсберг, крафтовий одеський соус, моцарела, дор блю, чеддер, огірок, помідор, маринована цибуля",
+          "price": 190,
+          "hasAddons": true,
+          "img": "./images/bg_cheese.webp"
+        },
+        {
+          "id": "bg_pulled_pork",
+          "name": "Бургер Рвана Свинина",
+          "desc": "Рвана свинина з мангалу, булка, соус часниковий, соус барбекю, айсберг, огірки, томати, маринована цибуля",
+          "price": 160,
+          "hasAddons": true,
+          "img": "./images/bg_pulled_pork.webp"
+        },
+        {
+          "id": "bg_pulled_veal",
+          "name": "Бургер Рвана Телятина",
+          "desc": "Рвана телятина з мангалу, булка, соус часниковий, соус барбекю, айсберг, огірки, томати, маринована цибуля",
+          "price": 160,
+          "hasAddons": true,
+          "img": "./images/bg_pulled_veal.webp"
+        }
+      ]
+    },
+    {
+      "id": "hotdogs",
+      "name": "🌭 Хот-Доги",
+      "items": [
+        {
+          "id": "hd_one",
+          "name": "Хот-Дог одна сосиска",
+          "desc": "Крафтовий одеський соус, сосиска молочна, огірок, помідор, морква, маринована цибуля, капуста, картопля, мікс зелені",
+          "price": 125,
+          "hasAddons": false,
+          "img": "./images/hd_one.webp"
+        },
+        {
+          "id": "hd_two",
+          "name": "Хот-Дог дві сосиски",
+          "desc": "Крафтовий одеський соус, дві сосиски молочні, огірок, помідор, морква, маринована цибуля, капуста, картопля, мікс зелені",
+          "price": 160,
+          "hasAddons": false,
+          "img": "./images/hd_two.webp"
+        },
+        {
+          "id": "hd_french",
+          "name": "Хот Дог французький",
+          "desc": "Булка смачна, молочна сосиска, фірмовий одеський соус",
+          "price": 75,
+          "hasAddons": false,
+          "img": "./images/hd_french.webp"
+        }
+      ]
+    },
+    {
+      "id": "fry",
+      "name": "🍟 Фритюр",
+      "items": [
+        {
+          "id": "fr_mix",
+          "name": "Фритюр Мікс",
+          "desc": "Нагетси 6 шт, сирні палички моцарела 6 шт, картопля фрі 140 г",
+          "price": 250,
+          "hasAddons": false,
+          "hasSauceChoice": true,
+          "img": "./images/fr_mix.webp"
+        },
+        {
+          "id": "fr_fries",
+          "name": "Картопля Фрі",
+          "desc": "",
+          "price": 80,
+          "hasAddons": false,
+          "hasSauceChoice": true,
+          "img": "./images/fr_fries.webp"
+        },
+        {
+          "id": "fr_dips",
+          "name": "Картопляні Діпи",
+          "desc": "",
+          "price": 90,
+          "hasAddons": false,
+          "hasSauceChoice": true,
+          "img": "./images/fr_dips.webp"
+        },
+        {
+          "id": "fr_nuggets",
+          "name": "Нагетси",
+          "desc": "",
+          "price": 110,
+          "hasAddons": false,
+          "hasSauceChoice": true,
+          "img": "./images/fr_nuggets.webp"
+        },
+        {
+          "id": "fr_cheese_sticks",
+          "name": "Сирні Палички",
+          "desc": "",
+          "price": 130,
+          "hasAddons": false,
+          "hasSauceChoice": true,
+          "img": "./images/fr_cheese_sticks.webp"
+        },
+        {
+          "id": "fr_shrimp",
+          "name": "Креветка у клярі",
+          "desc": "",
+          "price": 160,
+          "hasAddons": false,
+          "hasSauceChoice": true,
+          "img": "./images/fr_shrimp.webp"
+        },
+        {
+          "id": "fr_wings_6",
+          "name": "Крильця Курячі в паніровці (6 шт)",
+          "desc": "",
+          "price": 200,
+          "hasAddons": false,
+          "hasSauceChoice": true,
+          "img": "./images/fr_wings_6.webp"
+        },
+        {
+          "id": "fr_wings_10",
+          "name": "Крильця Курячі в паніровці (10 шт)",
+          "desc": "",
+          "price": 335,
+          "hasAddons": false,
+          "hasSauceChoice": true,
+          "img": "./images/fr_wings_10.webp"
+        },
+        {
+          "id": "fr_village",
+          "name": "Картопля по Селянськи",
+          "desc": "",
+          "price": 85,
+          "hasAddons": false,
+          "hasSauceChoice": true,
+          "img": "./images/fr_village.webp"
+        }
+      ]
+    },
+    {
+      "id": "sauces",
+      "name": "🥣 Соуси",
+      "items": [
+        {
+          "id": "sc_spicy",
+          "name": "Гострий",
+          "desc": "",
+          "price": 15,
+          "hasAddons": false,
+          "img": "./images/sc_spicy.webp"
+        },
+        {
+          "id": "sc_mustard",
+          "name": "Гірчиця",
+          "desc": "",
+          "price": 15,
+          "hasAddons": false,
+          "img": "./images/sc_mustard.webp"
+        },
+        {
+          "id": "sc_sriracha",
+          "name": "Шрірача соус",
+          "desc": "",
+          "price": 30,
+          "hasAddons": false,
+          "img": "./images/sc_sriracha.webp"
+        },
+        {
+          "id": "sc_garlic",
+          "name": "Соус Часниковий",
+          "desc": "",
+          "price": 25,
+          "hasAddons": false,
+          "img": "./images/sc_garlic.webp"
+        },
+        {
+          "id": "sc_firm",
+          "name": "Фірмовий соус",
+          "desc": "",
+          "price": 25,
+          "hasAddons": false,
+          "img": "./images/sc_firm.webp"
+        },
+        {
+          "id": "sc_cheese",
+          "name": "Сирний",
+          "desc": "",
+          "price": 25,
+          "hasAddons": false,
+          "img": "./images/sc_cheese.webp"
+        },
+        {
+          "id": "sc_ketchup",
+          "name": "Кетчуп",
+          "desc": "",
+          "price": 20,
+          "hasAddons": false,
+          "img": "./images/sc_ketchup.webp"
+        },
+        {
+          "id": "sc_bbq",
+          "name": "Соус Барбекю",
+          "desc": "",
+          "price": 25,
+          "hasAddons": false,
+          "img": "./images/sc_bbq.webp"
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "🥤 Напої",
+      "items": [
+        {
+          "id": "dr_sprite",
+          "name": "Спрайт Банка",
+          "desc": "",
+          "price": 35,
+          "hasAddons": false,
+          "img": "./images/dr_sprite.webp"
+        },
+        {
+          "id": "dr_black_tea",
+          "name": "Чай чорний 0,5",
+          "desc": "",
+          "price": 40,
+          "hasAddons": false,
+          "img": "./images/dr_black_tea.webp"
+        },
+        {
+          "id": "dr_burn",
+          "name": "Берн",
+          "desc": "",
+          "price": 45,
+          "hasAddons": false,
+          "img": "./images/dr_burn.webp"
+        },
+        {
+          "id": "dr_schweppes",
+          "name": "Швепс",
+          "desc": "",
+          "price": 40,
+          "hasAddons": false,
+          "img": "./images/dr_schweppes.webp"
+        },
+        {
+          "id": "dr_green_tea",
+          "name": "Чай Зелений",
+          "desc": "",
+          "price": 40,
+          "hasAddons": false,
+          "img": "./images/dr_green_tea.webp"
+        },
+        {
+          "id": "dr_monster",
+          "name": "Monster Energy",
+          "desc": "",
+          "price": 75,
+          "hasAddons": false,
+          "img": "./images/dr_monster.webp"
+        },
+        {
+          "id": "dr_lemonade",
+          "name": "Лимонад",
+          "desc": "",
+          "price": 70,
+          "hasAddons": false,
+          "img": "./images/dr_lemonade.webp"
+        }
+      ]
+    }
+  ]
+}
