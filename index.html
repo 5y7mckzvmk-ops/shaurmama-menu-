@@ -63,26 +63,10 @@
 
     .btn {
       background: var(--btn); color: var(--btn-text); border: none; border-radius: 10px;
-      padding: 9px 13px; font-weight: 600; font-size: 13.5px; cursor: pointer; flex-shrink: 0;
+      padding: 10px 13px; font-weight: 600; font-size: 14px; cursor: pointer; flex-shrink: 0;
     }
-    .section-title { font-size: 17px; font-weight: 700; margin: 22px 0 10px; }
-
-    .cart-item {
-      background: var(--secondary-bg); border-radius: 12px; padding: 10px 12px;
-      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .cart-item-info { flex: 1; }
-    .cart-addons { font-size: 12px; color: var(--hint); margin-top: 3px; }
-    .qty-controls { display: flex; align-items: center; gap: 8px; }
-    .qty-btn {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer;
-    }
-
-    select, input.field {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--secondary-bg); color: var(--text); font-size: 14.5px; margin-bottom: 10px;
-    }
+    .btn-ghost { background: var(--secondary-bg); color: var(--text); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
 
     .bottom-bar {
       position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 14px;
@@ -92,21 +76,22 @@
     .order-btn:disabled { opacity: 0.45; }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); display: none;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); display: none;
       align-items: flex-end; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--bg); width: 100%; border-radius: 18px 18px 0 0;
-      padding: 16px 16px 24px; max-height: 85vh; display: flex; flex-direction: column;
+      padding: 16px 16px 24px; max-height: 88vh; display: flex; flex-direction: column;
     }
     .modal-img {
-      width: 100%; max-height: 170px; object-fit: cover; border-radius: 12px;
+      width: 100%; max-height: 165px; object-fit: cover; border-radius: 12px;
       margin-bottom: 12px; display: none; background: rgba(128, 128, 128, 0.12);
     }
     .modal h2 { font-size: 18px; margin-bottom: 4px; }
     .modal-desc { font-size: 12.5px; color: var(--hint); margin-bottom: 12px; line-height: 1.35; }
-    .addons-scroll { overflow-y: auto; flex: 1; padding-right: 4px; }
+    .modal-scroll { overflow-y: auto; flex: 1; padding-right: 4px; }
+
     .addon-row {
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px 0; border-bottom: 1px solid var(--border);
@@ -115,52 +100,145 @@
     .addon-row input[type="checkbox"],
     .addon-row input[type="radio"] { width: 20px; height: 20px; accent-color: var(--btn); }
     .addon-price { font-size: 13.5px; font-weight: 600; color: var(--hint); white-space: nowrap; }
+
     .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
-    .btn-ghost { background: var(--secondary-bg); color: var(--text); flex: 1; }
-    .btn-confirm { flex: 2; }
+    .modal-actions .btn { flex: 1; }
+    .modal-actions .btn-wide { flex: 2; }
+    .modal-actions-col { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .modal-actions-col .btn { width: 100%; padding: 13px; font-size: 15px; }
+
+    .step-box { display: none; flex-direction: column; min-height: 0; }
+    .step-box.active { display: flex; }
+
+    .summary-card {
+      background: var(--secondary-bg); border-radius: 12px; padding: 11px 12px;
+      margin-bottom: 14px; font-size: 13.5px; line-height: 1.4;
+    }
+    .summary-card .muted { color: var(--hint); font-size: 12.5px; margin-top: 3px; }
+    .question-title { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+    .question-hint { font-size: 12.5px; color: var(--hint); margin-bottom: 12px; }
+
+    textarea.field, select.field {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--secondary-bg); color: var(--text); font-size: 14.5px; outline: none;
+    }
+    textarea.field { min-height: 78px; resize: none; }
+
+    .choice-group { display: flex; gap: 8px; }
+    .choice-btn {
+      flex: 1; padding: 11px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--secondary-bg); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .choice-btn.active {
+      background: var(--btn); color: var(--btn-text); border-color: transparent;
+    }
+
+    .cart-item {
+      background: var(--secondary-bg); border-radius: 12px; padding: 10px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-addons { font-size: 12px; color: var(--hint); margin-top: 3px; }
+    .cart-comment { font-size: 12px; color: var(--text); opacity: 0.9; margin-top: 4px; font-style: italic; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+
+    .field-label { font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
     .empty-msg { color: var(--hint); font-size: 14px; text-align: center; padding: 24px 0; }
   </style>
 </head>
 <body>
   <div class="header">
     <h1>🌯 ШАУРМАМА GO ДНІПРО</h1>
-    <p class="sub">вул. Миколи Міхновського, 11а • Самовивіз 10:00–21:45</p>
+    <p class="sub">вул. Миколи Міхновського, 11а • Щодня 10:00–21:45</p>
   </div>
 
   <input id="search" class="search-box" type="search" placeholder="🔍 Пошук по меню..." oninput="renderMenu()" />
   <div id="tabs" class="tabs"></div>
   <div id="menu" class="grid"></div>
 
-  <div id="cart-section" style="display:none;">
-    <div class="section-title">🛒 Ваше замовлення</div>
-    <div id="cart-list"></div>
-
-    <div class="section-title">⏰ Коли заберете?</div>
-    <select id="pickup-time">
-      <option value="Якнайшвидше">Якнайшвидше (10–15 хв)</option>
-      <option value="Через 20 хвилин">Через 20 хвилин</option>
-      <option value="Через 30 хвилин">Через 30 хвилин</option>
-      <option value="Через 45 хвилин">Через 45 хвилин</option>
-      <option value="Через 1 годину">Через 1 годину</option>
-    </select>
-    <input id="comment" class="field" type="text" placeholder="Коментар (наприклад: без цибулі / порізати навпіл)" />
-  </div>
-
   <div class="bottom-bar">
-    <button id="order-btn" class="btn order-btn" disabled onclick="sendOrder()">
+    <button id="order-btn" class="btn order-btn" disabled onclick="openCheckoutModal()">
       Оберіть страви з меню
     </button>
   </div>
 
-  <div id="modal-backdrop" class="modal-backdrop" onclick="closeModal()">
+  <div id="item-backdrop" class="modal-backdrop" onclick="closeItemModal()">
     <div class="modal" onclick="event.stopPropagation()">
-      <img id="modal-img" class="modal-img" alt="" onerror="this.style.display='none'" />
-      <h2 id="modal-title"></h2>
-      <p id="modal-desc" class="modal-desc"></p>
-      <div id="addons-list" class="addons-scroll"></div>
+
+      <div id="step-addons" class="step-box">
+        <img id="modal-img" class="modal-img" alt="" onerror="this.style.display='none'" />
+        <h2 id="modal-title"></h2>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div id="addons-list" class="modal-scroll"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" onclick="closeItemModal()">Скасувати</button>
+          <button id="modal-next-btn" class="btn btn-wide" onclick="goToCommentStep()">Далі</button>
+        </div>
+      </div>
+
+      <div id="step-comment" class="step-box">
+        <div id="comment-item-summary" class="summary-card"></div>
+        <div class="question-title">💬 Бажаєте залишити коментар до цієї позиції?</div>
+        <div class="question-hint">Наприклад: без картоплі, без цибулі, менше соусу, порізати навпіл</div>
+
+        <div id="comment-choice-buttons" class="modal-actions">
+          <button class="btn btn-ghost" onclick="finalizeItem('')">Ні</button>
+          <button class="btn btn-wide" onclick="showCommentInput()">Так, написати</button>
+        </div>
+
+        <div id="comment-input-block" style="display:none;">
+          <textarea id="item-comment-input" class="field" placeholder="Напишіть побажання до цієї позиції..."></textarea>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" onclick="finalizeItem('')">Без коментаря</button>
+            <button id="comment-save-btn" class="btn btn-wide" onclick="submitItemComment()">Додати</button>
+          </div>
+        </div>
+
+        <div id="comment-back-wrap" style="margin-top:10px; display:none;">
+          <button class="btn btn-outline" style="width:100%;" onclick="backToAddonsStep()">← Назад до добавок</button>
+        </div>
+      </div>
+
+      <div id="step-more" class="step-box">
+        <h2 style="margin-bottom:10px;">✅ Додано в кошик</h2>
+        <div id="more-item-summary" class="summary-card"></div>
+        <div class="question-title">Бажаєте взяти ще що-небудь?</div>
+        <div class="modal-actions-col">
+          <button class="btn btn-ghost" onclick="closeItemModal()">➕ Так, обрати ще</button>
+          <button id="more-checkout-btn" class="btn" onclick="goToCheckoutFromMore()">🛒 Ні, до оформлення</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="checkout-backdrop" class="modal-backdrop" onclick="closeCheckoutModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h2 style="margin-bottom:10px;">🛒 Ваше замовлення</h2>
+      <div id="cart-list" class="modal-scroll"></div>
+
+      <div class="field-label">🍽 Як будете їсти?</div>
+      <div class="choice-group">
+        <button id="dining-takeaway" type="button" class="choice-btn active" onclick="setDining('З собою')">🛍 З собою</button>
+        <button id="dining-here" type="button" class="choice-btn" onclick="setDining('На місці')">🍽 На місці</button>
+      </div>
+
+      <div id="pickup-label" class="field-label">⏰ Коли заберете?</div>
+      <select id="pickup-time" class="field">
+        <option value="Якнайшвидше" selected>Якнайшвидше</option>
+        <option value="Через 20 хвилин">Через 20 хвилин</option>
+        <option value="Через 30 хвилин">Через 30 хвилин</option>
+        <option value="Через 45 хвилин">Через 45 хвилин</option>
+        <option value="Через 1 годину">Через 1 годину</option>
+      </select>
+
       <div class="modal-actions">
-        <button class="btn btn-ghost" onclick="closeModal()">Скасувати</button>
-        <button id="modal-add-btn" class="btn btn-confirm" onclick="confirmAdd()">Додати</button>
+        <button class="btn btn-ghost" onclick="closeCheckoutModal()">← Меню</button>
+        <button id="confirm-order-btn" class="btn btn-wide" onclick="sendOrder()">Підтвердити</button>
       </div>
     </div>
   </div>
@@ -173,8 +251,19 @@
     let DATA = { addons: [], categories: [] };
     let activeCategoryId = null;
     let cart = [];
+
     let currentItem = null;
-    let modalMode = "addons";
+    let modalMode = "none";
+    let draftEntry = null;
+    let selectedDining = "З собою";
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     async function init() {
       const res = await fetch(`./menu.json?v=${Date.now()}`);
@@ -182,11 +271,24 @@
       if (DATA.categories.length > 0) activeCategoryId = DATA.categories[0].id;
       renderTabs();
       renderMenu();
+      updateBottomBar();
     }
 
     function getSauces() {
       const cat = DATA.categories.find(c => c.id === "sauces");
       return cat ? cat.items : [];
+    }
+
+    function getAllItems() {
+      return DATA.categories.flatMap(c => c.items);
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    }
+
+    function getCartCount() {
+      return cart.reduce((sum, i) => sum + i.qty, 0);
     }
 
     function renderTabs() {
@@ -203,10 +305,6 @@
       document.getElementById("search").value = "";
       renderTabs();
       renderMenu();
-    }
-
-    function getAllItems() {
-      return DATA.categories.flatMap(c => c.items);
     }
 
     function renderMenu() {
@@ -232,8 +330,8 @@
         <div class="card">
           <div class="card-info">
             <div>
-              <div class="card-title">${item.name}</div>
-              ${item.desc ? `<div class="card-desc">${item.desc}</div>` : ""}
+              <div class="card-title">${escapeHtml(item.name)}</div>
+              ${item.desc ? `<div class="card-desc">${escapeHtml(item.desc)}</div>` : ""}
             </div>
             <div class="card-price">${item.price} ₴</div>
           </div>
@@ -247,16 +345,26 @@
       `).join("");
     }
 
+    function setItemModalStep(stepId) {
+      ["step-addons", "step-comment", "step-more"].forEach(id => {
+        document.getElementById(id).classList.toggle("active", id === stepId);
+      });
+    }
+
     function onSelectItem(id) {
       const item = getAllItems().find(i => i.id === id);
       if (!item) return;
 
+      currentItem = item;
+
       if (!item.hasAddons && !item.hasSauceChoice) {
-        addToCart({ name: item.name, price: item.price, addons: [] });
+        modalMode = "none";
+        draftEntry = { name: item.name, price: item.price, addons: [] };
+        openCommentStepUI();
+        document.getElementById("item-backdrop").classList.add("open");
         return;
       }
 
-      currentItem = item;
       const modalImg = document.getElementById("modal-img");
       if (item.img) {
         modalImg.src = item.img;
@@ -276,8 +384,8 @@
         document.getElementById("addons-list").innerHTML = sauces.map((s, idx) => `
           <div class="addon-row">
             <label>
-              <input type="radio" name="fry-sauce" value="${idx}" ${idx === 0 ? "checked" : ""} onchange="updateModalPrice()" />
-              <span>${s.name}</span>
+              <input type="radio" name="fry-sauce" value="${idx}" ${idx === 0 ? "checked" : ""} onchange="updateAddonsPrice()" />
+              <span>${escapeHtml(s.name)}</span>
             </label>
             <span class="addon-price">${s.price > 0 ? "+" + s.price + " ₴" : "0 ₴"}</span>
           </div>
@@ -298,7 +406,7 @@
           <div class="addon-row">
             <label>
               <input type="checkbox" class="addon-cb" value="${idx}" onchange="onAddonToggle()" />
-              <span>${a.name}</span>
+              <span>${escapeHtml(a.name)}</span>
             </label>
             <span class="addon-price">${a.price > 0 ? "+" + a.price + " ₴" : "0 ₴"}</span>
           </div>
@@ -306,8 +414,9 @@
         document.getElementById("addons-list").innerHTML = noAddonsRow + addonsRows;
       }
 
-      updateModalPrice();
-      document.getElementById("modal-backdrop").classList.add("open");
+      updateAddonsPrice();
+      setItemModalStep("step-addons");
+      document.getElementById("item-backdrop").classList.add("open");
     }
 
     function onNoAddonsToggle() {
@@ -318,93 +427,179 @@
       } else if (!boxes.some(b => b.checked)) {
         noEl.checked = true;
       }
-      updateModalPrice();
+      updateAddonsPrice();
     }
 
     function onAddonToggle() {
       const boxes = [...document.querySelectorAll('#addons-list input.addon-cb')];
       document.getElementById("no-addons").checked = !boxes.some(b => b.checked);
-      updateModalPrice();
+      updateAddonsPrice();
     }
 
-    function updateModalPrice() {
+    function updateAddonsPrice() {
       let extra = 0;
       if (modalMode === "sauce") {
         const selected = document.querySelector('#addons-list input[name="fry-sauce"]:checked');
         const sauces = [{ name: "Без соусу", price: 0 }, ...getSauces()];
         if (selected) extra = sauces[Number(selected.value)].price;
-      } else {
+      } else if (modalMode === "addons") {
         const checked = [...document.querySelectorAll('#addons-list input.addon-cb:checked')];
         extra = checked.reduce((s, el) => s + DATA.addons[Number(el.value)].price, 0);
       }
-      document.getElementById("modal-add-btn").textContent = `Додати • ${currentItem.price + extra} ₴`;
+      document.getElementById("modal-next-btn").textContent = `Далі • ${currentItem.price + extra} ₴`;
     }
 
-    function confirmAdd() {
+    function goToCommentStep() {
       if (modalMode === "sauce") {
         const selected = document.querySelector('#addons-list input[name="fry-sauce"]:checked');
         const idx = selected ? Number(selected.value) : 0;
         const sauces = [{ name: "Без соусу", price: 0 }, ...getSauces()];
         const sauce = sauces[idx];
-
-        addToCart({
+        draftEntry = {
           name: currentItem.name,
           price: currentItem.price + sauce.price,
           addons: idx > 0 ? [`Соус: ${sauce.name}`] : []
-        });
+        };
       } else {
         const checked = [...document.querySelectorAll('#addons-list input.addon-cb:checked')];
         const selectedAddons = checked.map(el => DATA.addons[Number(el.value)]);
         const unitPrice = currentItem.price + selectedAddons.reduce((s, a) => s + a.price, 0);
-
-        addToCart({
+        draftEntry = {
           name: currentItem.name,
           price: unitPrice,
           addons: selectedAddons.map(a => a.name)
-        });
+        };
       }
-      closeModal();
+      openCommentStepUI();
+    }
+
+    function openCommentStepUI() {
+      const addonsHtml = draftEntry.addons.length
+        ? `<div class="muted">+ ${escapeHtml(draftEntry.addons.join(", "))}</div>`
+        : "";
+      document.getElementById("comment-item-summary").innerHTML = `
+        <div><b>${escapeHtml(draftEntry.name)}</b> — <b>${draftEntry.price} ₴</b></div>
+        ${addonsHtml}
+      `;
+      document.getElementById("comment-choice-buttons").style.display = "flex";
+      document.getElementById("comment-input-block").style.display = "none";
+      document.getElementById("item-comment-input").value = "";
+      document.getElementById("comment-save-btn").textContent = `Додати • ${draftEntry.price} ₴`;
+      document.getElementById("comment-back-wrap").style.display = modalMode === "none" ? "none" : "block";
+      setItemModalStep("step-comment");
+    }
+
+    function showCommentInput() {
+      document.getElementById("comment-choice-buttons").style.display = "none";
+      document.getElementById("comment-input-block").style.display = "block";
+      document.getElementById("item-comment-input").focus();
+    }
+
+    function backToAddonsStep() {
+      setItemModalStep("step-addons");
+    }
+
+    function submitItemComment() {
+      const text = document.getElementById("item-comment-input").value.trim();
+      finalizeItem(text);
+    }
+
+    function finalizeItem(comment) {
+      const cleanComment = (comment || "").trim();
+      const entry = {
+        name: draftEntry.name,
+        price: draftEntry.price,
+        addons: draftEntry.addons,
+        comment: cleanComment
+      };
+      addToCart(entry);
+
+      const addonsHtml = entry.addons.length
+        ? `<div class="muted">+ ${escapeHtml(entry.addons.join(", "))}</div>`
+        : "";
+      const commentHtml = entry.comment
+        ? `<div class="muted">📝 ${escapeHtml(entry.comment)}</div>`
+        : "";
+      const total = getCartTotal();
+      const count = getCartCount();
+
+      document.getElementById("more-item-summary").innerHTML = `
+        <div><b>${escapeHtml(entry.name)}</b> — <b>${entry.price} ₴</b></div>
+        ${addonsHtml}
+        ${commentHtml}
+        <div class="muted" style="margin-top:6px;">У кошику: ${count} шт. на суму <b>${total} ₴</b></div>
+      `;
+      document.getElementById("more-checkout-btn").textContent = `🛒 Ні, до оформлення • ${total} ₴`;
+      setItemModalStep("step-more");
     }
 
     function addToCart(entry) {
-      const key = entry.name + "|" + entry.addons.slice().sort().join(",");
+      const key = entry.name + "|" + entry.addons.slice().sort().join(",") + "|" + entry.comment;
       const existing = cart.find(i => i.key === key);
       if (existing) {
         existing.qty += 1;
       } else {
         cart.push({ ...entry, key, qty: 1 });
       }
-      renderCart();
+      updateBottomBar();
     }
 
-    function changeQty(idx, delta) {
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      renderCart();
+    function closeItemModal() {
+      document.getElementById("item-backdrop").classList.remove("open");
     }
 
-    function closeModal() {
-      document.getElementById("modal-backdrop").classList.remove("open");
+    function goToCheckoutFromMore() {
+      closeItemModal();
+      openCheckoutModal();
     }
 
-    function renderCart() {
-      const section = document.getElementById("cart-section");
-      const list = document.getElementById("cart-list");
+    function setDining(mode) {
+      selectedDining = mode;
+      document.getElementById("dining-takeaway").classList.toggle("active", mode === "З собою");
+      document.getElementById("dining-here").classList.toggle("active", mode === "На місці");
+      document.getElementById("pickup-label").textContent =
+        mode === "На місці" ? "⏰ На коли приготувати?" : "⏰ Коли заберете?";
+    }
+
+    function updateBottomBar() {
       const btn = document.getElementById("order-btn");
-
       if (cart.length === 0) {
-        section.style.display = "none";
         btn.disabled = true;
         btn.textContent = "Оберіть страви з меню";
         return;
       }
+      const total = getCartTotal();
+      const count = getCartCount();
+      btn.disabled = false;
+      btn.textContent = `🛒 Оформити замовлення (${count}) • ${total} ₴`;
+    }
 
-      section.style.display = "block";
+    function openCheckoutModal() {
+      if (cart.length === 0) return;
+      renderCheckoutCart();
+      document.getElementById("checkout-backdrop").classList.add("open");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkout-backdrop").classList.remove("open");
+    }
+
+    function renderCheckoutCart() {
+      const list = document.getElementById("cart-list");
+      const confirmBtn = document.getElementById("confirm-order-btn");
+
+      if (cart.length === 0) {
+        closeCheckoutModal();
+        updateBottomBar();
+        return;
+      }
+
       list.innerHTML = cart.map((item, idx) => `
         <div class="cart-item">
           <div class="cart-item-info">
-            <div style="font-weight:600;">${item.name} — ${item.price * item.qty} ₴</div>
-            ${item.addons.length ? `<div class="cart-addons">+ ${item.addons.join(", ")}</div>` : ""}
+            <div style="font-weight:600;">${escapeHtml(item.name)} — ${item.price * item.qty} ₴</div>
+            ${item.addons.length ? `<div class="cart-addons">+ ${escapeHtml(item.addons.join(", "))}</div>` : ""}
+            ${item.comment ? `<div class="cart-comment">📝 ${escapeHtml(item.comment)}</div>` : ""}
           </div>
           <div class="qty-controls">
             <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
@@ -414,19 +609,32 @@
         </div>
       `).join("");
 
-      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      btn.disabled = false;
-      btn.textContent = `Оформити замовлення • ${total} ₴`;
+      const total = getCartTotal();
+      confirmBtn.textContent = `✅ Підтвердити • ${total} ₴`;
+      updateBottomBar();
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCheckoutCart();
     }
 
     function sendOrder() {
       if (cart.length === 0) return;
-      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const total = getCartTotal();
       const payload = {
-        items: cart.map(({ name, price, qty, addons }) => ({ name, price, qty, addons })),
+        items: cart.map(({ name, price, qty, addons, comment }) => ({
+          name,
+          price,
+          qty,
+          addons,
+          comment
+        })),
         total,
+        dining: selectedDining,
         pickup: document.getElementById("pickup-time").value,
-        comment: document.getElementById("comment").value.trim()
+        comment: ""
       };
       tg.sendData(JSON.stringify(payload));
     }
